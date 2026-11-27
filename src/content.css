@@ -2,6 +2,12 @@
    Booth Manage View Enhancer - Styles
    =================================== */
 
+/* 加工前の商品は見せず、加工が済んだ商品（.booth-ready）から順に見せる。
+   読み込み完了後は content.js が html のクラスを外す */
+html.booth-enhancer-pending li.js-item-wrapper:not(.booth-ready) {
+  display: none !important;
+}
+
 /* 商品ラッパーを相対配置にする */
 li.js-item-wrapper {
   position: relative;
@@ -40,33 +46,26 @@ li.js-item-wrapper {
 }
 
 /* ===================================
-   バリエーション折りたたみアニメーション
+   バリエーション折りたたみ
+   折りたたみ中は display: none にして、レイアウト計算の対象から外す
    =================================== */
 ul.dashboard-items-variation {
   overflow: hidden;
-  transition: max-height 0.3s ease, opacity 0.3s ease;
 }
 
 ul.dashboard-items-variation.booth-collapsed {
-  max-height: 0 !important;
-  opacity: 0;
-  margin: 0 !important;
-  padding: 0 !important;
+  display: none !important;
 }
 
 /* ===================================
    タグ非表示
    =================================== */
 ul.dashboard-items-tags {
-  transition: max-height 0.3s ease, opacity 0.3s ease;
   overflow: hidden;
 }
 
 ul.dashboard-items-tags.booth-tags-hidden {
-  max-height: 0 !important;
-  opacity: 0;
-  margin: 0 !important;
-  padding: 0 !important;
+  display: none !important;
 }
 
 /* ===================================
@@ -74,14 +73,10 @@ ul.dashboard-items-tags.booth-tags-hidden {
    =================================== */
 .booth-compact-table-wrap {
   overflow: hidden;
-  transition: max-height 0.3s ease, opacity 0.3s ease;
 }
 
 .booth-compact-table-wrap.booth-collapsed {
-  max-height: 0 !important;
-  opacity: 0;
-  margin: 0 !important;
-  padding: 0 !important;
+  display: none !important;
 }
 
 .booth-compact-table {
@@ -212,6 +207,16 @@ ol#items.booth-tile-mode > li.js-item-wrapper {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   overflow: hidden;
   min-height: 0;
+  /* 高さは ol#items の CSS 変数1つで全タイルに反映する */
+  height: var(--booth-tile-height, 420px);
+  /* 画面外のタイルは描画を省く（150px は折りたたみ時のおおよその高さ） */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 150px;
+}
+
+/* 折りたたみ済みのタイルは中身に合わせた高さにする */
+ol#items.booth-tile-mode > li.js-item-wrapper.booth-item-collapsed {
+  height: auto;
 }
 
 /* ドラッグハンドルを非表示 */

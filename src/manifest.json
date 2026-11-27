@@ -24,7 +24,7 @@
       "matches": ["https://manage.booth.pm/items", "https://manage.booth.pm/items?*"],
       "js": ["content.js"],
       "css": ["content.css"],
-      "run_at": "document_idle"
+      "run_at": "document_start"
     }
   ]
 }
